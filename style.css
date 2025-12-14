@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --accent-color: #2980b9;
+    --light-bg: #f8f9fa;
+    --light-gray: #e9ecef;
+    --text-color: #333;
+    --border-radius: 12px;
+    --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: var(--text-color);
+    line-height: 1.6;
+    font-family: 'Roboto', 'Noto Sans TC', sans-serif;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 20px 0;
+}
+
+.header h1 {
+    color: var(--primary-color);
+    font-size: 2.8rem;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.header p {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Layout */
+.resume-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.card {
+    background-color: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 30px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--light-gray);
+}
+
+.card-title i {
+    margin-right: 15px;
+    font-size: 1.6rem;
+    color: var(--secondary-color);
+}
+
+.card-title h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Profile Section */
+.profile-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.photo-container {
+    flex: 0 0 200px;
+    display: flex;
+    justify-content: center;
+}
+
+.student-photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%; /* 圓形頭像 */
+    object-fit: cover;
+    border: 5px solid var(--light-bg);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.info-item i {
+    width: 30px;
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    text-align: center;
+    margin-right: 10px;
+}
+
+.personal-intro {
+    margin-top: 25px;
+    background: var(--light-bg);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.personal-intro h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+/* Certificate List (New) */
+.certificate-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 15px;
+}
+
+.certificate-item {
+    background: var(--light-bg);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #27ae60; /* Green for certified */
+    display: flex;
+    align-items: center;
+}
+
+.cert-icon {
+    margin-right: 15px;
+    color: #27ae60;
+    font-size: 1.2rem;
+}
+
+/* Competition & Experience Lists */
+.competition-list, .experience-list {
+    list-style: none;
+}
+
+.competition-list li, .experience-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 25px;
+    border-left: 2px solid var(--light-gray);
+    padding-bottom: 5px;
+}
+
+.competition-list li:last-child, .experience-list li:last-child {
+    margin-bottom: 0;
+}
+
+.competition-list li::before, .experience-list li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+}
+
+.comp-header, .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+}
+
+.item-title {
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--primary-color);
+}
+
+.item-badge {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.item-meta {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 8px;
+    font-style: italic;
+}
+
+/* Skills Grid */
+.skills-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 兩欄顯示 */
+    gap: 20px 40px;
+}
+
+.skill-item {
+    margin-bottom: 10px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.skill-bar-bg {
+    height: 10px;
+    background-color: var(--light-gray);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.skill-bar-fill {
+    height: 100%;
+    background-color: var(--secondary-color);
+    border-radius: 5px;
+    width: 0; /* JS will animate this */
+    transition: width 1s ease-out;
+}
+
+/* Specific colors for high skills */
+.skill-bar-fill.expert { background-color: #e74c3c; } /* Red for 95%+ */
+.skill-bar-fill.advanced { background-color: #e67e22; } /* Orange for 90%+ */
+.skill-bar-fill.high { background-color: #3498db; } /* Blue for standard */
+
+/* Footer */
+.footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #7f8c8d;
+    padding-top: 20px;
+    border-top: 1px solid #ddd;
+}
+
+.print-btn {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.print-btn:hover {
+    background: var(--accent-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-section {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .info-grid {
+        text-align: left;
+    }
+    
+    .skills-container {
+        grid-template-columns: 1fr; /* 手機版變回單欄 */
+    }
+    
+    .certificate-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .container { max-width: 100%; }
+    .card { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+    .print-btn { display: none; }
+}
